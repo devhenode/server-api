@@ -1,0 +1,5 @@
+# Ignore everything in the repo
+/*
+
+# But keep this file so the rules persist
+!.gitignore
