@@ -1,39 +1,50 @@
 [
-    { 
-        "id": 1, 
+    {
+        "id": 1,
         "name": "Packing shirts",
-        "prize": "$10", 
+        "prize": "$10",
         "size": "small"
     },
-    { 
-        "id": 2, 
+    {
+        "id": 2,
         "name": "Packing Trousers",
-        "prize": "$15", 
-        "size": "medium" 
+        "prize": "$15",
+        "size": "medium"
     },
-    { 
-        "id": 3, 
+    {
+        "id": 3,
         "name": "Packing Jackets",
-        "prize": "$20", 
-        "size": "large" 
+        "prize": "$20",
+        "size": "large"
     },
-    { 
-        "id": 4,  
+    {
+        "id": 4,
         "name": "Packing Hats",
-        "prize": "$25", 
-        "size": "small" 
+        "prize": "$25",
+        "size": "small"
     },
-    { 
-        "id": 5, 
+    {
+        "id": 5,
         "name": "Packing Gloves",
-        "prize": "$30", 
-        "size": "large" 
+        "prize": "$30",
+        "size": "large"
     },
-
-    { 
-        "id": 6, 
+    {
+        "id": 6,
         "name": "Packing Shoes",
-        "prize": "$35", 
-        "size": "medium" 
+        "prize": "$35",
+        "size": "medium"
+    },
+    {
+        "id": 7,
+        "name": "Packing Cars",
+        "price": "$45",
+        "size": "medium"
+    },
+    {
+        "id": 8,
+        "name": "Packing trucks",
+        "price": "$55",
+        "size": "L"
     }
 ]

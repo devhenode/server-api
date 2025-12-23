@@ -5,63 +5,111 @@ Simple Node.js project that serves a static student page and exposes a lightweig
 ## Getting Started
 
 1. Install a recent Node.js runtime (v18+ recommended).
-2. From the project root, install dependencies (none outside the standard library) and start the server:
+2. From the project root, start the server:
    ```bash
    npm start
    ```
-3. Open `http://localhost:3000/index.html` to view the student profile page.
-4. Visit any other `.html` path (for example `http://localhost:3000/random.html`) to see the custom 404 page.
+3. Open `http://localhost:3000/` or `http://localhost:3000/index.html` to view the student profile page.
+4. Visit any other path (for example `http://localhost:3000/random`) to see the custom 404 page.
 
 ## Inventory API
 
-All inventory endpoints live under `/api/items` and share a consistent JSON response shape:
+All inventory endpoints live under `/items` and share a consistent JSON response shape:
 ```json
 {
   "success": true,
-  "data": {},
-  "error": null
+  "message": "Description of the result",
+  "data": {}
 }
 ```
-`success` flips to `false` and `error` is populated whenever something goes wrong.
+`success` flips to `false` and `message` describes the error whenever something goes wrong.
 
-| Method | Path              | Description                       |
-|--------|-------------------|-----------------------------------|
-| GET    | `/api/items`      | Fetch every stored item           |
-| GET    | `/api/items/:id`  | Fetch a single item by id         |
-| POST   | `/api/items`      | Create a new item                 |
-| PUT    | `/api/items/:id`  | Update name, price, or size       |
-| DELETE | `/api/items/:id`  | Remove an item permanently        |
+| Method | Path          | Description                       |
+|--------|---------------|-----------------------------------|
+| GET    | `/items`      | Fetch every stored item           |
+| GET    | `/items/:id`  | Fetch a single item by id         |
+| POST   | `/items`      | Create a new item                 |
+| PUT    | `/items/:id`  | Update name, price, or size       |
+| DELETE | `/items/:id`  | Remove an item permanently        |
 
 ### Item Shape
 
 ```json
 {
-  "id": "uuid",
-  "name": "Example",
-  "price": 2500,
-  "size": "s|m|l"
+  "id": 1,
+  "name": "Example Item",
+  "price": "$25",
+  "size": "small"
 }
 ```
 
-### Example Requests
+**Required fields for creating an item:**
+- `name` - Item name
+- `price` - Item price (e.g., "$25")
+- `size` - Must be one of: `s`, `m`, `l`, `small`, `medium`, `large`
 
-- **Create**
-  ```bash
-  curl -X POST http://localhost:3000/api/items \
-       -H "Content-Type: application/json" \
-       -d '{"name":"Sneakers","price":8200,"size":"m"}'
-  ```
-- **Update**
-  ```bash
-  curl -X PUT http://localhost:3000/api/items/<itemId> \
-       -H "Content-Type: application/json" \
-       -d '{"price":9000,"size":"l"}'
-  ```
-- **Delete**
-  ```bash
-  curl -X DELETE http://localhost:3000/api/items/<itemId>
-  ```
+### Example Requests (cURL)
+
+**Get all items:**
+```bash
+curl http://localhost:3000/items
+```
+
+**Get one item:**
+```bash
+curl http://localhost:3000/items/1
+```
+
+**Create item:**
+```bash
+curl -X POST http://localhost:3000/items \
+     -H "Content-Type: application/json" \
+     -d '{"name":"Sneakers","price":"$80","size":"medium"}'
+```
+
+**Update item:**
+```bash
+curl -X PUT http://localhost:3000/items/1 \
+     -H "Content-Type: application/json" \
+     -d '{"name":"Updated Item","price":"$90","size":"large"}'
+```
+
+**Delete item:**
+```bash
+curl -X DELETE http://localhost:3000/items/1
+```
+
+### PowerShell Examples (Windows)
+
+```powershell
+# Get all items
+Invoke-RestMethod -Uri http://localhost:3000/items -Method GET
+
+# Create item
+Invoke-RestMethod -Uri http://localhost:3000/items -Method POST -ContentType "application/json" -Body '{"name":"New Item","price":"$50","size":"m"}'
+
+# Update item
+Invoke-RestMethod -Uri http://localhost:3000/items/1 -Method PUT -ContentType "application/json" -Body '{"name":"Updated","price":"$60","size":"l"}'
+
+# Delete item
+Invoke-RestMethod -Uri http://localhost:3000/items/1 -Method DELETE
+```
 
 ## Data Persistence
 
 Inventory data lives in `data/items.json`. The server reads and writes to that file using the filesystem, so data survives restarts without needing a database.
+
+## Project Structure
+
+```
+server-api/
+├── data/
+│   └── items.json      # Inventory data storage
+├── public/
+│   ├── index.html      # Student profile page
+│   └── 404.html        # Custom 404 error page
+├── src/
+│   └── server.js       # Main server file
+├── package.json
+└── README.md
+```
