@@ -1,0 +1,17 @@
+{
+  "name": "server-api",
+  "version": "1.0.0",
+  "description": "Simple static HTML and inventory API server",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "node",
+    "http",
+    "inventory"
+  ],
+  "author": "",
+  "license": "MIT"
+}

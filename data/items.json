@@ -1,0 +1,39 @@
+[
+    { 
+        "id": 1, 
+        "name": "Packing shirts",
+        "prize": "$10", 
+        "size": "small"
+    },
+    { 
+        "id": 2, 
+        "name": "Packing Trousers",
+        "prize": "$15", 
+        "size": "medium" 
+    },
+    { 
+        "id": 3, 
+        "name": "Packing Jackets",
+        "prize": "$20", 
+        "size": "large" 
+    },
+    { 
+        "id": 4,  
+        "name": "Packing Hats",
+        "prize": "$25", 
+        "size": "small" 
+    },
+    { 
+        "id": 5, 
+        "name": "Packing Gloves",
+        "prize": "$30", 
+        "size": "large" 
+    },
+
+    { 
+        "id": 6, 
+        "name": "Packing Shoes",
+        "prize": "$35", 
+        "size": "medium" 
+    }
+]

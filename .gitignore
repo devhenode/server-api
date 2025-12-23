@@ -1,5 +1,2 @@
-# Ignore everything in the repo
-/*
-
 # Except the .gitignore file
 !.gitignore
